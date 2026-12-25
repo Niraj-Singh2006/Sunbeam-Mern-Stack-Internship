@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="myh1">Welcome</h1>
+    <h2></h2>
+    <button onclick="sayWelcome()">Say Welcome</button>
+    <button onclick="toWhere()">To Where</button>
+    <button onclick="ChangeColor()">Change Color</button>
+    <script>
+      function sayWelcome() {
+        console.log(`btn clicked`);
+        // const h1_tag = document.getElementById('myh1');
+        // console.log(h1_tag);
+        const h1_tag = document.getElementsByTagName("h1");
+        h1_tag[0].innerHTML = "WELCOME DKTE";
+      }
+      function toWhere() {
+        const h2_arr = document.getElementsByTagName("h2");
+        h2_arr[0].innerHTML = "In Pune";
+      }
+      function ChangeColor() {
+        const body_tag = document.getElementsByTagName("body");
+        body_tag[0].style.backgroundColor = "red";
+        body_tag[0].style.color = "white";
+        body_tag[0].style.fontSize = "30px";
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counter</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.boxicons.com/fonts4/4.0.0/basic/regular/400/boxicons.css"
+    />
+  </head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 90px;
+      background-color: rgb(135, 130, 135);
+      display: flex;
+      justify-content: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    #count {
+      font-size: 24px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+    }
+    h2 {
+      margin: 10px 0;
+      font-size: 13px;
+      font-weight: 600;
+
+      background-color: #dad4d4;
+    }
+    #counter {
+      display: flex;
+      justify-content: space-evenly;
+      gap: 20px;
+      /* border: grey solid 1px; */
+      padding: 20px;
+      border-radius: 10px;
+    }
+    #increment {
+      background-color: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #decrement {
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #reset {
+      background-color: gray;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #incre {
+      color: green;
+    }
+    #decre {
+      color: red;
+    }
+    #rese {
+      color: gray;
+    }
+    #counter h2 {
+      margin: 0;
+      border: grey solid 1px;
+      margin-top: 10px;
+      padding: 20px;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 5px;
+      width: 115px;
+    }
+    #counter-1 {
+      display: flex;
+      flex-direction: column;
+      border: grey solid 1px;
+      padding: 20px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      width: 500px;
+      background-color: white;
+      justify-content: center;
+      align-items: center;
+      height: 500px;
+      box-shadow: #f0f0f0;
+    }
+    #counter-1 h1 .bx{
+      margin-top: 10px;
+
+      
+    }
+  </style>
+  <body>
+    <section id="counter-1">
+      <div>
+        <h1><i class="bx bx-calculator"></i>Counter Application</h1>
+      </div>
+      <section id="counter">
+        <h2>
+          <span
+            id="count"
+            style="font-size: 34px; font-weight: bold"
+            border="1px solid grey"
+            >0</span
+          >
+        </h2>
+      </section>
+      <div>
+        <button id="decrement">- Decrement</button>
+        <button id="increment">+ Increment</button>
+        <button id="reset">Reset</button>
+      </div>
+      <section id="counter">
+        <h2><span id="incre">0</span><br />(positive values)</h2>
+        <h2><span id="decre">0</span><br />(negative values)</h2>
+        <h2><span id="rese">0</span><br />(zero value)</h2>
+      </section>
+    </section>
+    <script>
+      let count = 0;
+      let incrementCount = 0;
+      let decrementCount = 0;
+      let resetCount = 0;
+
+      const countElement = document.getElementById("count");
+      const incrementElement = document.getElementById("increment");
+      const decrementElement = document.getElementById("decrement");
+      const resetElement = document.getElementById("reset");
+      const increElement = document.getElementById("incre");
+      const decreElement = document.getElementById("decre");
+      const resetValueElement = document.getElementById("rese");
+
+      countElement.textContent = count;
+
+      incrementElement.addEventListener("click", () => {
+        count++;
+        incrementCount++;
+        countElement.textContent = count;
+        increElement.textContent = incrementCount;
+      });
+      decrementElement.addEventListener("click", () => {
+        count--;
+        decrementCount++;
+        countElement.textContent = count;
+        decreElement.textContent = decrementCount;
+      });
+      resetElement.addEventListener("click", () => {
+        count = 0;
+        resetCount++;
+        countElement.textContent = count;
+        resetValueElement.textContent = resetCount;
+      });
+    </script>
+  </body>
+</html>

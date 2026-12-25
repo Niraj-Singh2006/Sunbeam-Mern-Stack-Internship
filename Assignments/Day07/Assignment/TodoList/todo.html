@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #94c8d6;
+    }
+
+    #card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 50%;
+      min-height: 400px;
+      padding: 15px;
+      background-color: white;
+      gap: 25px;
+      border-radius: 20px;
+      box-shadow: 5px 5px 10px grey;
+    }
+
+    #taskInput {
+      box-shadow: 5px 5px 10px grey;
+      border: none;
+    }
+
+    #Tag {
+      display: flex;
+      justify-content: space-evenly;
+      background-color: rgb(179, 233, 231);
+      border-radius: 10px;
+      box-shadow: 5px 5px 10px grey;
+    }
+
+    #SearchBar {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      height: 50px;
+      gap: 20px;
+    }
+
+    #SearchBar button {
+      background-color: black;
+      color: white;
+      width: 100px;
+    }
+
+    input {
+      line-height: 30px;
+      border-radius: 10px;
+      border: 0.5px solid black;
+      width: 250px;
+      padding-left: 10px;
+    }
+
+    button {
+      height: 35px;
+      border-radius: 10px;
+    }
+
+    #total {
+      display: flex;
+      justify-content: space-evenly;
+      border-radius: 10px;
+      box-shadow: 5px 5px 10px grey;
+    }
+
+    #lower {
+      height: 400px;
+      border-radius: 10px;
+      box-shadow: 5px 5px 10px grey;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #e4f7e3;
+      padding: 10px 15px;
+      border-radius: 12px;
+      width: 100%;
+      display: none;
+    }
+
+    .todo-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    zz .todo-content input {
+      width: 23px;
+      height: 23px;
+      text-align: center;
+      accent-color: #3b72cb;
+      cursor: pointer;
+    }
+
+    .todo-content span {
+      font-size: 18px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .delete-btn {
+      background-color: #e52424;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background-color: #c91818;
+    }
+
+    #Tag .fa-solid {
+      padding-right: 10px;
+    }
+  </style>
+
+  <body>
+    <div id="card">
+      <div id="Tag">
+        <h1><i class="fa-solid fa-clipboard-list"></i>To-Do List</h1>
+      </div>
+      <div id="SearchBar">
+        <input type="text" id="taskInput" placeholder="Enter task" />
+        <button id="addTask">Add task</button>
+      </div>
+      <div id="total">
+        <p id="total-task">Total Task :</p>
+        <p id="completed">Completed :</p>
+      </div>
+      <div id="lower">
+        <div class="todo-item">
+          <div class="todo-content">
+            <input type="checkbox" checked />
+            <span></span>
+          </div>
+
+          <button class="delete-btn">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const taskInput = document.getElementById("taskInput");
+      const addButton = document.getElementById("addTask");
+      const lower = document.getElementById("lower");
+      const totalTask = document.getElementById("total-task");
+      const completedTask = document.getElementById("completed");
+
+      let totalCount = 0;
+      let completedCount = 0;
+
+      function updateTotals() {
+        totalTask.textContent = "Total Task : " + totalCount;
+        completedTask.textContent = "Completed : " + completedCount;
+      }
+
+      function addTask() {
+        const taskText = taskInput.value.trim();
+        if (taskText === "") {
+          alert("no task entered");
+          return;
+        }
+
+        const todoItem = document.createElement("div");
+        todoItem.className = "todo-item";
+        todoItem.style.display = "flex";
+
+        todoItem.innerHTML = `
+                <div class="todo-content">
+                    <input type="checkbox">
+                    <span></span>
+                </div>
+                <button class="delete-btn" aria-label="Delete task">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+
+            `;
+
+        todoItem.querySelector("span").textContent = taskText;
+
+        const checkbox = todoItem.querySelector("input[type='checkbox']");
+        checkbox.addEventListener("change", function () {
+          completedCount += checkbox.checked ? 1 : -1;
+          let content = document.getElementById("todo-content");
+          content.style.textDecoration = "line-through";
+          updateTotals();
+        });
+
+        todoItem
+          .querySelector(".delete-btn")
+          .addEventListener("click", function () {
+            if (checkbox.checked) {
+              completedCount--;
+            }
+            totalCount--;
+            todoItem.remove();
+            updateTotals();
+          });
+
+        lower.appendChild(todoItem);
+        totalCount++;
+        taskInput.value = "";
+        taskInput.focus();
+        updateTotals();
+      }
+
+      addButton.addEventListener("click", addTask);
+      taskInput.addEventListener("keypress", function (event) {
+        if (event.key === "Enter") {
+          addTask();
+        }
+      });
+
+      updateTotals();
+    </script>
+  </body>
+</html>
