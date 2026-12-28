@@ -10,7 +10,7 @@ const db = mysql.createPool({
   database: process.env.DB_APPDB,
   connectionLimit: 10,
   waitForConnections: true,
-  allowPublicKeyRetrieval: true,
+  allowPublicKeyRetrieval: true
 });
 
 module.exports = db;

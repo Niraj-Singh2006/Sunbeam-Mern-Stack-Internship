@@ -5,12 +5,12 @@ const db = require(`./db`);
 const { success, error } = require(`./util`);
 
 const app = express();
-app.use(express.js);
+app.use(express.json());
 
 app.get("/books", async (req, res) => {
   const sql = "SELECT * FROM books";
   const [rows] = await db.execute(sql);
-  res.json(sucess(rows));
+  res.json(success(rows));
 });
 
 app.get("/books/:bookid", async (req, res) => {
